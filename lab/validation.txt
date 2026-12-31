@@ -1,0 +1,17 @@
+PASS  person: 665 rows
+PASS  movie: 54 rows
+PASS  produce: 60 rows
+PASS  pairs: 4 rows
+PASS  distribution: 4 rows
+PASS  film titles: 4 rows
+PASS  after cleanup: 3 rows
+PASS  import totals: 3 rows
+PASS  producer counts by movie: 3 rows
+PASS  movie 641: 3 rows
+PASS  after cleanup pairs, collaborations, repeated: 1 rows
+PASS  two independent collaboration totals: 31 31
+All data and aggregate checks passed.
+数据	只合作过 1 次	合作至少 2 次	组合数	合作次数
+原始数据	19	4	23	31
+测试副本	20	4	24	32
+PASS  both database queries agree with independent enumeration

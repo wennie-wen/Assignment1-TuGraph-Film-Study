@@ -1,0 +1,162 @@
+{
+  "counts": [
+    [
+      "person",
+      665
+    ],
+    [
+      "movie",
+      54
+    ],
+    [
+      "produce",
+      60
+    ]
+  ],
+  "create": [
+    [
+      900001,
+      "Lab Producer",
+      2001,
+      "The Matrix"
+    ]
+  ],
+  "read": [
+    [
+      "Lab Producer",
+      2001,
+      "produce",
+      "The Matrix"
+    ]
+  ],
+  "update": [
+    [
+      900001,
+      "Lab Producer",
+      2001,
+      2002
+    ]
+  ],
+  "trial": [
+    [
+      24,
+      32,
+      4
+    ]
+  ],
+  "delete": [
+    [
+      "deleted 1 vertices, deleted 1 edges."
+    ]
+  ],
+  "verify": [
+    [
+      "test",
+      0
+    ],
+    [
+      "vertices",
+      719
+    ],
+    [
+      "edges",
+      60
+    ]
+  ],
+  "stats": [
+    [
+      23,
+      31,
+      4
+    ]
+  ],
+  "graph": [
+    [
+      664,
+      "Peter Jackson",
+      641
+    ],
+    [
+      665,
+      "Bob Weinstein",
+      641
+    ],
+    [
+      666,
+      "Harvey Weinstein",
+      641
+    ]
+  ],
+  "pairs": [
+    [
+      "Bob Weinstein",
+      "Harvey Weinstein",
+      "4"
+    ],
+    [
+      "Peter Jackson",
+      "Bob Weinstein",
+      "3"
+    ],
+    [
+      "Peter Jackson",
+      "Harvey Weinstein",
+      "3"
+    ],
+    [
+      "Gary Kurtz",
+      "George Lucas",
+      "2"
+    ]
+  ],
+  "films": [
+    [
+      "641",
+      "The Lord of the Rings: The Return of the King"
+    ],
+    [
+      "698",
+      "The Lord of the Rings: The Fellowship of the Ring"
+    ],
+    [
+      "797",
+      "The Lord of the Rings: The Two Towers"
+    ],
+    [
+      "3390",
+      "The King's Speech"
+    ]
+  ],
+  "distribution": [
+    [
+      "1",
+      "19"
+    ],
+    [
+      "2",
+      "1"
+    ],
+    [
+      "3",
+      "2"
+    ],
+    [
+      "4",
+      "1"
+    ]
+  ],
+  "crew": [
+    [
+      "1",
+      "19"
+    ],
+    [
+      "2",
+      "10"
+    ],
+    [
+      "3",
+      "7"
+    ]
+  ]
+}

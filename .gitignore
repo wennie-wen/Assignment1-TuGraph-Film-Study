@@ -1,0 +1,11 @@
+*.deb
+tg/
+lab/*.csv
+lab/data/
+lab/figure/
+__pycache__/
+*.pyc
+.env
+*.log
+*.tmp
+~$*

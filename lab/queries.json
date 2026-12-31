@@ -1,0 +1,14 @@
+{
+  "counts": "MATCH (n) RETURN label(n) AS kind, count(n) AS total\nUNION ALL\nMATCH ()-[r:produce]->() RETURN 'produce' AS kind, count(r) AS total",
+  "create": "MATCH (m:movie {id:1})\nCREATE (p:person {id:900001, name:'Lab Producer', born:2001})-[:produce]->(m)\nRETURN p.id AS id, p.name AS name, p.born AS born, m.title AS film",
+  "read": "MATCH (p:person {id:900001})-[r:produce]->(m:movie)\nRETURN p.name AS name, p.born AS born, type(r) AS relation, m.title AS film",
+  "update": "MATCH (p:person {id:900001})\nWITH p, p.born AS before_year\nSET p.born = 2002\nRETURN p.id AS id, p.name AS name, before_year, p.born AS after_year",
+  "delete": "MATCH (p:person {id:900001})-[r:produce]->(m:movie {id:1})\nDELETE r, p",
+  "verify": "MATCH (n) RETURN 'test' AS kind, sum(CASE WHEN n.id = 900001 THEN 1 ELSE 0 END) AS total\nUNION ALL MATCH (n) RETURN 'vertices' AS kind, count(n) AS total\nUNION ALL MATCH ()-[r:produce]->() RETURN 'edges' AS kind, count(r) AS total",
+  "pairs": "MATCH (a:person)-[:produce]->(m:movie)<-[:produce]-(b:person)\nWHERE a.id < b.id\nWITH a.id AS aid, b.id AS bid, a.name AS producer_a, b.name AS producer_b,\n     count(DISTINCT m.id) AS films\nWHERE films >= 2\nRETURN producer_a, producer_b, films\nORDER BY films DESC, producer_a, producer_b",
+  "films": "MATCH (a:person {id:665})-[:produce]->(m:movie)<-[:produce]-(b:person {id:666})\nRETURN m.id AS film_id, m.title AS title ORDER BY film_id",
+  "distribution": "MATCH (a:person)-[:produce]->(m:movie)<-[:produce]-(b:person)\nWHERE a.id < b.id\nWITH a.id AS aid, b.id AS bid, count(DISTINCT m.id) AS films\nRETURN films, count(*) AS pairs\nORDER BY films",
+  "graph": "MATCH (p:person)-[r:produce]->(m:movie {id:641})\nRETURN p, r, m",
+  "stats": "MATCH (a:person)-[:produce]->(m:movie)<-[:produce]-(b:person)\nWHERE a.id < b.id\nWITH a.id AS aid, b.id AS bid, count(DISTINCT m.id) AS films\nRETURN count(*) AS pairs, sum(films) AS collaborations,\n       sum(CASE WHEN films >= 2 THEN 1 ELSE 0 END) AS repeated",
+  "crew": "MATCH (p:person)-[:produce]->(m:movie)\nWITH m.id AS movie_id, count(DISTINCT p.id) AS crew\nRETURN crew, count(*) AS films ORDER BY crew"
+}
